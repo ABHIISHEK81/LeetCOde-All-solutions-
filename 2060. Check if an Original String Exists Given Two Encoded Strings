@@ -1,0 +1,43 @@
+// 2060. Check if an Original String Exists Given Two Encoded Strings  //
+
+
+
+class Solution(object):
+    def possiblyEquals(self, s1, s2):
+        """
+        :type s1: str
+        :type s2: str
+        :rtype: bool
+        """
+        n, m = len(s1), len(s2)
+        seen = set()
+
+        def dfs(i, j, d):  
+            if i == n and j == m:
+                return d == 0
+            if (i, j, d) in seen:
+                return False
+            seen.add((i, j, d))
+            if d <= 0 and i < n and s1[i] <= '9':
+                v, k = 0, i
+                while k < n and s1[k] <= '9':
+                    v = v * 10 + int(s1[k])
+                    k += 1
+                    if dfs(k, j, d + v):
+                        return True
+                return False
+            if d >= 0 and j < m and s2[j] <= '9':
+                v, k = 0, j
+                while k < m and s2[k] <= '9':
+                    v = v * 10 + int(s2[k])
+                    k += 1
+                    if dfs(i, k, d - v):
+                        return True
+                return False
+            if d > 0:
+                return j < m and dfs(i, j + 1, d - 1)
+            if d < 0:
+                return i < n and dfs(i + 1, j, d + 1)
+            return i < n and j < m and s1[i] == s2[j] and dfs(i + 1, j + 1, 0)
+
+        return dfs(0, 0, 0)
