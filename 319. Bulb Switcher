@@ -1,0 +1,23 @@
+//  319. Bulb Switcher  //
+
+
+
+class Solution(object):
+    def bulbSwitch(self, n):
+        """
+        :type n: int
+        :rtype: int
+        """
+        if n==0:
+            return 0
+        cnt=0
+        variable=2
+        initial=1
+        while initial <=n:
+            initial+=variable+1
+            cnt+=1
+            variable+=2
+        return cnt
+                
+            
+        return cnt
